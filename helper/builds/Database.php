@@ -40,7 +40,9 @@
 
     public function prepare(string $request , $params = []){
         $smt = $this->connexion->prepare($request);
-        $smt->execute($params);
+        if(!empty($params)){
+            $smt->execute($params);
+        }
         return $smt;
     }
   }

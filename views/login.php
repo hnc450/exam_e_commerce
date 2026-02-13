@@ -20,11 +20,17 @@
       <div class="card-body p-4">
         <h3 class="card-title text-center mb-3">Se connecter</h3>
 
-        <?php if (!empty($error)): ?>
-          <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+        <?php if (!empty($errors) && is_array($errors)): ?>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <?php foreach ($errors as $err): ?>
+                <li><?= htmlspecialchars($err) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
         <?php endif; ?>
 
-        <form method="post" action="">
+        <form method="post" action="/login">
           <div class="mb-3">
             <label for="email" class="form-label">Adresse e‑mail</label>
             <input type="email" id="email" name="email" class="form-control" required autofocus value="<?= isset($email) ? htmlspecialchars($email) : '' ?>">

@@ -1,7 +1,8 @@
 <?php
 
   use App\controllers\HomeController;
-  use Router\Router;
+use App\controllers\UserController;
+use Router\Router;
 
   Router::get('/',[HomeController::class,'index']);
   Router::get('/about',[HomeController::class,'about']);
@@ -10,8 +11,8 @@
   Router::get('/register',[HomeController::class,'register']);
 
 
-  Router::post('/login',[HomeController::class,'login']);
-  Router::post('/register',[HomeController::class,'register']);
+  Router::post('/login',[UserController::class,'login']);
+  Router::post('/register',[UserController::class,'register']);
 
   
 ?>

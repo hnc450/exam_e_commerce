@@ -30,7 +30,7 @@
 					</div>
 				<?php endif; ?>
 
-				<form method="post" action="" novalidate>
+				<form method="post" action="/register" novalidate>
 					<div class="mb-3">
 						<label for="firstname" class="form-label">Prénom</label>
 						<input type="text" id="firstname" name="firstname" class="form-control" required value="<?= isset($old['firstname']) ? htmlspecialchars($old['firstname']) : '' ?>">

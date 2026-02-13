@@ -8,5 +8,9 @@
     public function all(){
       
     }
+
+    public function save(){
+      
+    }
   }
 ?>
