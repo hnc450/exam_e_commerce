@@ -4,8 +4,9 @@
   class View
  {
    
-    public static function view($template) 
+    public static function view($template, $data = []) 
     {
+       extract($data);  
        $template = str_replace('.',DIRECTORY_SEPARATOR,$template);
        require dirname(__DIR__) . '/views/' . $template . '.php';
     }

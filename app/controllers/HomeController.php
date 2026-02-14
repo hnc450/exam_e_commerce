@@ -11,7 +11,9 @@ use Service\AuthService;
 
     public function index()
     {
-      View::view('index');
+      $categories = new \App\models\CategoriesModel();
+      $categories = $categories->all();
+      View::view('index' , ['categories' => $categories]);
     }
 
     public function login(){
@@ -20,6 +22,7 @@ use Service\AuthService;
       View::view('login');
     }
     public function register(){
+      Dic::get(AuthService::class)->isLogin();
       View::view('register');
     }
     

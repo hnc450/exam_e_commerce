@@ -45,5 +45,9 @@
         }
         return $smt;
     }
+    public function lastInsertId(): string
+    {
+        return $this->connexion->lastInsertId();
+    }
   }
 ?>

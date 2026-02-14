@@ -75,18 +75,23 @@
           <li class="nav-item"><a class="nav-link" href="#categories">Catégories</a></li>
           <li class="nav-item"><a class="nav-link" href="#">À propos</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          <?php if(\Container\Dic::get(\Service\AuthService::class)->isAuth()): ?>
+            <li class="nav-item ms-3">
+              <a href="/profile" class="btn btn-sm btn-outline-secondary">Mon Profil</a>
+            </li>
+          
+            <li class="nav-item ms-2">
+              <a href="/logout" class="btn btn-sm btn-secondary">Déconnexion</a>
+            </li>
+          <?php else: ?>
           <li class="nav-item ms-3">
             <a href="/login" class="btn btn-sm btn-outline-primary">Connexion</a>
           </li>
           <li class="nav-item ms-2">
             <a href="/register" class="btn btn-sm btn-primary">Inscription</a>
           </li>
-          <li class="nav-item ms-2">
-            <a href="#" class="btn btn-sm btn-light position-relative">
-              <i class="fas fa-shopping-cart"></i>
-              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
-            </a>
-          </li>
+          <?php endif; ?>
+          
         </ul>
       </div>
     </div>
@@ -103,9 +108,11 @@
             <a href="#products" class="btn btn-light btn-lg me-3">
               <i class="fas fa-search"></i> Explorer
             </a>
-            <a href="/register" class="btn btn-outline-light btn-lg">
-              <i class="fas fa-user-plus"></i> S'inscrire
-            </a>
+            <?php if(!\Container\Dic::get(\Service\AuthService::class)->isAuth()): ?>
+              <a href="/register" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-user-plus"></i> S'inscrire
+              </a>
+            <?php endif; ?>
           </div>
         </div>
         <div class="col-lg-6 text-center">
@@ -120,40 +127,22 @@
     <div class="container">
       <h2 class="section-title">Catégories</h2>
       <p class="section-subtitle">Explorez nos meilleures catégories</p>
+
       <div class="row g-4">
-        <div class="col-md-4">
-          <a href="#" class="category-card">
-            <div class="category-card-img">
-              <i class="fas fa-laptop"></i>
+          <?php foreach($categories as $category): ?>
+            <div class="col-md-4">
+              <a href="#" class="category-card">
+                <div class="category-card-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                  <i class="fas fa-folder"></i>
+                </div>
+                <div class="category-card-body">
+                  <h5><?= htmlspecialchars($category->name) ?></h5>
+                  <small class="text-muted">Nombre de produits</small>
+                </div>
+              </a>
             </div>
-            <div class="category-card-body">
-              <h5>Électronique</h5>
-              <small class="text-muted">45 produits</small>
-            </div>
-          </a>
-        </div>
-        <div class="col-md-4">
-          <a href="#" class="category-card">
-            <div class="category-card-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-              <i class="fas fa-tshirt"></i>
-            </div>
-            <div class="category-card-body">
-              <h5>Vêtements</h5>
-              <small class="text-muted">120 produits</small>
-            </div>
-          </a>
-        </div>
-        <div class="col-md-4">
-          <a href="#" class="category-card">
-            <div class="category-card-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-              <i class="fas fa-home"></i>
-            </div>
-            <div class="category-card-body">
-              <h5>Maison & Décor</h5>
-              <small class="text-muted">89 produits</small>
-            </div>
-          </a>
-        </div>
+          <?php endforeach; ?>
+    
       </div>
     </div>
   </section>
@@ -182,7 +171,7 @@
                 <small class="text-muted ms-2">(124)</small>
               </div>
               <div class="product-price">179,99€</div>
-              <button class="btn btn-primary">
+              <button class="btn btn-primary add-to-cart" data-id="1" data-name="Casque Audio Premium" data-price="179.99">
                 <i class="fas fa-shopping-cart"></i> Ajouter
               </button>
             </div>
@@ -206,7 +195,7 @@
                 <small class="text-muted ms-2">(89)</small>
               </div>
               <div class="product-price">499,99€</div>
-              <button class="btn btn-primary">
+              <button class="btn btn-primary add-to-cart" data-id="2" data-name="Appareil Photo 4K" data-price="499.99">
                 <i class="fas fa-shopping-cart"></i> Ajouter
               </button>
             </div>
@@ -230,7 +219,7 @@
                 <small class="text-muted ms-2">(156)</small>
               </div>
               <div class="product-price">89,99€</div>
-              <button class="btn btn-primary">
+              <button class="btn btn-primary add-to-cart" data-id="3" data-name="Baskets Sport Premium" data-price="89.99">
                 <i class="fas fa-shopping-cart"></i> Ajouter
               </button>
             </div>
@@ -255,7 +244,7 @@
                 <small class="text-muted ms-2">(234)</small>
               </div>
               <div class="product-price">249,99€</div>
-              <button class="btn btn-primary">
+              <button class="btn btn-primary add-to-cart" data-id="4" data-name="Montre Connectée" data-price="249.99">
                 <i class="fas fa-shopping-cart"></i> Ajouter
               </button>
             </div>
@@ -326,5 +315,71 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Cart UI -->
+  <div id="cart-fab" style="position:fixed;right:20px;bottom:20px;z-index:1050"> 
+    <a href="#" id="open-cart" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#0d6efd;color:#fff;text-decoration:none;box-shadow:0 6px 12px rgba(0,0,0,0.12);">
+      <i class="fas fa-shopping-cart" style="font-size:20px"></i>
+      <span id="cart-count" style="position:absolute;top:6px;right:6px;background:#dc3545;color:#fff;border-radius:10px;padding:2px 6px;font-size:12px">0</span>
+    </a>
+  </div>
+
+  <div class="modal" tabindex="-1" id="cart-modal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Votre panier</h5>
+          <button type="button" class="btn-close" id="close-cart"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cart-items"></div>
+          <div class="mt-3">Total: <strong id="cart-total">0.00</strong> €</div>
+        </div>
+        <div class="modal-footer">
+          <button id="checkout" class="btn btn-success">Commander</button>
+          <button id="clear-cart" class="btn btn-secondary">Vider</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cartKey = 'ecom_cart_v1';
+    function readCart(){ return JSON.parse(localStorage.getItem(cartKey) || '[]'); }
+    function writeCart(c){ localStorage.setItem(cartKey, JSON.stringify(c)); updateCartUI(); }
+    function updateCartUI(){
+      const c = readCart();
+      document.getElementById('cart-count').innerText = c.reduce((s,i)=>s+i.quantity,0);
+      const container = document.getElementById('cart-items'); container.innerHTML='';
+      let total=0;
+      c.forEach(it => {
+        const row = document.createElement('div'); row.className='d-flex justify-content-between mb-2';
+        row.innerHTML = `<div>${it.name} x ${it.quantity}</div><div>${(it.price*it.quantity).toFixed(2)} €</div>`;
+        container.appendChild(row);
+        total += it.price * it.quantity;
+      });
+      document.getElementById('cart-total').innerText = total.toFixed(2);
+    }
+    document.addEventListener('click', e => {
+      if (e.target.closest('.add-to-cart')){
+        const btn = e.target.closest('.add-to-cart');
+        const id = btn.dataset.id; const name = btn.dataset.name; const price = parseFloat(btn.dataset.price);
+        const c = readCart();
+        const found = c.find(x=>x.product_id==id);
+        if(found) found.quantity += 1; else c.push({product_id: id, name: name, price: price, quantity: 1});
+        writeCart(c);
+      }
+    });
+    document.getElementById('open-cart').addEventListener('click', ()=>{ document.getElementById('cart-modal').style.display='block'; updateCartUI(); });
+    document.getElementById('close-cart').addEventListener('click', ()=>{ document.getElementById('cart-modal').style.display='none'; });
+    document.getElementById('clear-cart').addEventListener('click', ()=>{ localStorage.removeItem(cartKey); updateCartUI(); });
+    document.getElementById('checkout').addEventListener('click', async ()=>{
+      const items = readCart(); if(items.length===0){ alert('Panier vide'); return; }
+      const payload = { items: items, customer_name: prompt('Nom'), customer_email: prompt('Email') };
+      const res = await fetch('/api/orders', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+      const data = await res.json();
+      if(res.ok){ alert('Commande créée: ' + data.order_id); localStorage.removeItem(cartKey); updateCartUI(); document.getElementById('cart-modal').style.display='none'; } else { alert('Erreur: ' + (data.error||'')); }
+    });
+    updateCartUI();
+  </script>
 </body>
 </html>

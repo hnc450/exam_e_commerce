@@ -33,7 +33,6 @@ use Service\AuthService;
               if($user && password_verify($password, $user['password'])){
              
                 Dic::get(AuthService::class)->auth($user);
-                
               
                 $this->redirect('/');
               }else{
@@ -83,6 +82,12 @@ use Service\AuthService;
       }
 
       View::view('register', compact('errors', 'old'));
+    }
+
+    public function index()
+    {
+      $current = Dic::get(AuthService::class)->isAuth() ? $_SESSION['user'] : $this->redirect('/login');
+      View::view('user.index',['current' => $current]);
     }
  }
 ?>
